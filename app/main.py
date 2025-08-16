@@ -75,14 +75,23 @@ async def health_check():
         "timestamp": datetime.now(timezone.utc).isoformat()
     }
 
-# CORS middleware
-ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173,https://your-domain.com").split(",")
+# Test endpoint for debugging
+@app.get("/api/test")
+async def test_endpoint():
+    return {
+        "message": "Backend is accessible",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "cors": "enabled"
+    }
+
+# CORS middleware - Allow all origins for now to fix Hostinger connection
+ALLOWED_ORIGINS = ["*"]
 print(f"Allowed CORS origins: {ALLOWED_ORIGINS}")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
+    allow_credentials=False,  # Set to False when using "*" origins
     allow_methods=["*"],
     allow_headers=["*"],
 )
